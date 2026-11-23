@@ -256,10 +256,17 @@ regardless of server configuration:
 
 Local scheduling only manages the wakeup of the device, it does not
 manage a refresh of any configured dashboards. So either define a
-suitable schedule for the dashboards as well, or set
-`app_config.def_w_button = "refresh"` to force a just in time
-refresh. The latter only works for a single dashboard and since
-refreshing is synchronous it also prolonges the uptime.
+suitable schedule for the dashboards as well, configure a button
+mapping or set `app_config.def_w_button = "refresh"` to force a just
+in time refresh. The latter only works for a single dashboard and
+since refreshing is synchronous it also prolonges the uptime.
+
+As a special case, a time-table without entries will prevent automatic
+wakeup:
+
+    app_config.time_table = 7*[(None, None)]
+
+This setup is useful for purely manually driven displays.
 
 
 lang
