@@ -46,6 +46,7 @@ settings, see the sections below.
 | start_delay    | int     | no    | 0      | add delay after init        |
 | logger         | method  | no    |        | return log-writer           |
 | api_timeout    | int     | no    | 5      | timeout for api-calls       |
+| auto_button    | str     | no    |        | emulate button after idle   |
 
 ¹ Legacy only - don't use for new configurations
 ² The name defaults to `board.board_id`
@@ -350,3 +351,17 @@ api_timeout
 
 Socket timeout for API-calls. Increase for slow connections or systems,
 e.g. for Tesserae-Cloud.
+
+
+auto_button
+-----------
+
+If `auto_button` is set, the client sends this button every cycle
+after idle-processing, but only if no other button was pressed. The
+button is not sent after POR/wake, so `auto_button` also needs
+`always_on = True`.
+
+Use case: define a lineup with manual ("by hand") scheduling. Setting
+`auto_button = "right"` will automatically cycle through the
+lineup. The difference to normal scheduling is that the lineup will
+only run and render the dashboards when the client is active.

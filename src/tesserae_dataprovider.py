@@ -236,8 +236,14 @@ class DataProvider:
     params = {}
     try:
       event = data.pop("btn_event", None)   # consume event
+      if not event and hasattr(app_config, "auto_button"):
+        # emulate event for auto-button.
+        # N.B: at POR/wake, the event is (None, None),
+        # so this code path is only valid for always-on displays
+        event = [getattr(app_config, "auto_button"), None]
       if event and event[0]:
         params["button"] = event[0]
+        self.log(LOG_SRC, f"/frame: using button={event[0]}")
         if not event[1] is None:
           params["button_event_id"] = event[1]
         if event[0] == "refresh":

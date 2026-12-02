@@ -10,7 +10,7 @@
 # Website: https://github.com/bablokb/tesserae-devive-circuitpython
 # ----------------------------------------------------------------------------
 
-FIRMWARE_VERSION= "0.17.1"
+FIRMWARE_VERSION= "0.18.0"
 
 # --- imports   --------------------------------------------------------------
 
