@@ -20,7 +20,7 @@ import displayio
 import fourwire
 
 # these pin names are Pi-Pico adapter specific and need to be adapted.
-SCK_PIN   = board.SCLK
+SCK_PIN   = board.SCLK if hasattr(board, "SCLK") else board.SCK
 MOSI_PIN  = board.MOSI
 MISO_PIN  = board.MISO
 DC_PIN    = board.GPIO22
