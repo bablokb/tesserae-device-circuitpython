@@ -45,6 +45,7 @@ This list is not a priority list.
   - [ ] Automated setup of PiOS based clients (using cloud-init)
   - [ ] Support touch displays
   - [ ] Add example configurations for more hardware devices
+  - [X] Support LiRC (infrared remote control) for Pi appliances
   - [X] Support CEC for Pi appliances connected to a TV set
   - [X] Support buttons
   - [X] Show messages during registration
@@ -99,7 +100,8 @@ Successfully tested:
   - **Adafruit MagTag**
   - **Blinka with PyGame-Displayio** on Linux, Pi3, Pi5
   - **Blinka with PyGame-Displayio** on MacOS
-  - **Pimoroni Inky-Frame-5.7** (embedded Pico-W): works with caching on SD
+  - **Pimoroni Inky-Frame-5.7** (ACeP, embedded Pico-W): works with caching on SD
+  - **Pimoroni Inky-Frame-7.3** (ACeP, embedded Pico-W): works with caching on SD
   - **Pimoroni Badger2350** (RP2350, 264x176, 4 graylevels)
 
 Failed devices:

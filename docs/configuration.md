@@ -54,6 +54,7 @@ Examples
   - [External Display](#mcu-with-an-external-busdisplay)
   - [Buttons](#buttons)
   - [CEC](#cec)
+  - [LiRC](#lirc)
   - [Low Memory Systems (SD caching)](#low-memory-systems)
 
 
@@ -236,6 +237,17 @@ factory method for the CEC-keypad.
 
 Installation instructions are in
 [../contrib/remote_cec/Readme.md](../contrib/remote_cec/Readme.md).
+
+
+LiRC
+----
+
+Pi appliances can use an infrared remote-control as a keypad. The only
+difference to normal button-support is a special factory method for
+the LiRC-keypad.
+
+Installation instructions are in
+[../contrib/remote_lirc/Readme.md](../contrib/remote_lirc/Readme.md).
 
 
 Low Memory Systems
