@@ -10,7 +10,7 @@
 # Website: https://github.com/bablokb/tesserae-devive-circuitpython
 # ----------------------------------------------------------------------------
 
-FIRMWARE_VERSION= "0.18.0"
+FIRMWARE_VERSION= "0.18.1"
 
 # --- imports   --------------------------------------------------------------
 
@@ -18,6 +18,7 @@ import board
 import time
 import atexit
 import gc
+import os
 
 import status
 from settings import app_config
@@ -184,6 +185,16 @@ class App(UIApplication):
       self.hal.update_rtc(s_time)
       now = time.localtime()
       self.log(LOG_SRC, "now:", now)
+
+    # clear FSCACHE
+    if self.data["dl_mode"] == "FSCACHE":
+      for f in os.listdir(self.data['dl_dir']):
+        if f.startswith("dashboard"):
+          dl_file = f"{self.data['dl_dir']}/{f}"
+          self.log(LOG_SRC, f"deleting {dl_file}")
+          os.remove(dl_file)
+          break
+      os.sync()
 
   # --- read persisted data   ------------------------------------------------
 
@@ -371,7 +382,6 @@ class App(UIApplication):
     mac = (getattr(app_config,"mac",
                    self.wifi.mac_address)[-8:].replace(':',''))
     if self.is_pygame:
-      import os
       disp_name = os.getenv("TESSERAE_DISPLAY")
       # parse name (if complete config is provided from the environment)
       disp_name = disp_name.split(',')[0].replace('.','')
@@ -419,7 +429,6 @@ class App(UIApplication):
       dl_dir = getattr(app_config, "dl_dir", "/")
 
     # check if directory exists
-    import os
     try:
       os.listdir(dl_dir)
       self.log(LOG_SRC, f"using dl_dir: {dl_dir}")
