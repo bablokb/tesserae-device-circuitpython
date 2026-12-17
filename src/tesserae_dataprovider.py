@@ -129,6 +129,7 @@ class DataProvider:
           self._api.url_content(io_obj=dl_file)
           self.log(LOG_SRC, f"url_content(): {time.monotonic()-start:0.1f}s")
           self.log(LOG_SRC, f"downloaded file to {dl_fname}")
+          dl_file.flush()
           dl_file.close()
           self.log(LOG_SRC, "creating OnDiskBitmap from image file")
           import displayio
@@ -141,6 +142,7 @@ class DataProvider:
         finally:
           try:
             if dl_file:
+              dl_file.flush()
               dl_file.close()
           except:
             pass
