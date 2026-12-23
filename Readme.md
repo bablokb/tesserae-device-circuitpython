@@ -45,6 +45,7 @@ This list is not a priority list.
   - [ ] Automated setup of PiOS based clients (using cloud-init)
   - [ ] Support touch displays
   - [ ] Add example configurations for more hardware devices
+  - [X] Support the APDS9960 gesture sensor
   - [X] Support LiRC (infrared remote control) for Pi appliances
   - [X] Support CEC for Pi appliances connected to a TV set
   - [X] Support buttons
@@ -93,6 +94,10 @@ Tested Devices
 Successfully tested:
 
   - **[SB-Components Enk-Pi](https://shop.sb-components.co.uk/products/enkpi)**
+  - **Waveshare Pico-ResTouch-LCD-3.5" (480x320) with
+    Pimoroni Pico Plus 2 W**. The display is special, it needs a hacked
+    version of CircuitPython. It should also work with the Pico-W but then it
+    needs caching on the integrated SD
   - **Waveshare Pico-ResTouch-LCD-2.8" (320x240) with Pico-W**: works with caching on SD
   - **Pico-W with Adafruit legacy 1.54" tri-color e-ink (152x152)**
   - **Pico-W with SharpMemory-Display (420x200)**

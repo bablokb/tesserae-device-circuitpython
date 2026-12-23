@@ -55,6 +55,7 @@ Examples
   - [Buttons](#buttons)
   - [CEC](#cec)
   - [LiRC](#lirc)
+  - [Gesture Sensor](#gesture-sensor)
   - [Low Memory Systems (SD caching)](#low-memory-systems)
 
 
@@ -248,6 +249,17 @@ the LiRC-keypad.
 
 Installation instructions are in
 [../contrib/remote_lirc/Readme.md](../contrib/remote_lirc/Readme.md).
+
+
+Gesture Sensor
+--------------
+
+Instead of using a keypad, a gesture sensor can also be used to
+emulate key presses.
+
+An example implementation for the common and cheap APDS9960 is in the
+`contrib/gesture_apds9960` directory. For details, read the
+[Installation instructions](../contrib/gesture_apds9960/Readme.md).
 
 
 Low Memory Systems
